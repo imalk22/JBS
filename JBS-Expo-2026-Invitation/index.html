@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JBS EXPO 2026 Invitation</title>
+<meta name="claude:search" content="An animated Sinhala storybook invitation to a book and stationery exhibition. A cream and gold book opens on its spine to reveal the invitation, then a countdown, details, photos and videos from last year, questions and share buttons. Sage green patterned background, ornate gold frames, script lettering. Also an e-invite, save the date, event invitation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+Sinhala:wght@400;600;800&family=Yaldevi:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion: a storybook invitation, warm and festive but refined
+   IDEA a cloth-bound book of stories that opens on its spine, each section a gilt-framed page
+   PICTURE the closed book on the cover, opening; later last year's photos as tilted prints
+   COLOUR sage green patterned ground, parchment pages, antique gold frames, JBS blue for titles
+   TYPE Noto Serif Sinhala for Sinhala, Cinzel for the name and small headings, Yaldevi for labels
+   LAYOUT one book-page column (max 640px) on phones; photos and videos widen to 1100px on laptops */
+:root{color-scheme:light;--sage:#0b4a8b;--sage2:#08386d;--deep:#062c57;--paper:#ffffff;--paper2:#eef5fb;--gold:#2f8fcf;--gold2:#8fd0f0;--brown:#0b4a8b;--blue:#0b4a8b;--ink:#1c2b3a;--ink2:#55657a;--sin:'Noto Serif Sinhala','Iskoola Pota',serif;--cin:'Cinzel',Georgia,serif;--scr:'Cinzel',Georgia,serif;--ui:'Yaldevi','Noto Sans Sinhala',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color:var(--ink);font:16.5px/1.8 var(--sin);overflow-x:clip;padding-bottom:110px;background-color:var(--sage)}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.12' stroke-width='1.2'%3E%3Cpath d='M60 18c10 12 10 26 0 36-10-10-10-24 0-36zM60 102c-10-12-10-26 0-36 10 10 10 24 0 36zM18 60c12-10 26-10 36 0-10 10-24 10-36 0zM102 60c-12 10-26 10-36 0 10-10 24-10 36 0z'/%3E%3Ccircle cx='60' cy='60' r='4'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='120' cy='0' r='3'/%3E%3Ccircle cx='0' cy='120' r='3'/%3E%3Ccircle cx='120' cy='120' r='3'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(120% 90% at 50% 0%,#1f72bd,var(--sage) 55%,var(--sage2))}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.col{width:min(100% - 28px,640px);margin-inline:auto}
+.wide{width:min(100% - 28px,1100px);margin-inline:auto}
+section{padding-block:26px}
+
+/* gilt page: parchment with a double gold rule and ornate corners */
+.page{position:relative;background:linear-gradient(180deg,var(--paper),var(--paper2));border-radius:10px;padding:clamp(40px,8vw,64px) clamp(26px,7vw,56px);text-align:center;box-shadow:0 2px 0 rgba(255,255,255,.6) inset,0 22px 50px rgba(2,18,40,.35)}
+.page::before{content:"";position:absolute;inset:10px;border:2px solid var(--gold);border-radius:6px;pointer-events:none}
+.page::after{content:"";position:absolute;inset:16px;border:1px solid rgba(47,143,207,.45);border-radius:4px;pointer-events:none}
+.cn{position:absolute;width:62px;height:62px;color:var(--gold);pointer-events:none;z-index:1}
+.cn.tl{left:4px;top:4px}.cn.tr{right:4px;top:4px;transform:scaleX(-1)}.cn.bl{left:4px;bottom:4px;transform:scaleY(-1)}.cn.br{right:4px;bottom:4px;transform:scale(-1)}
+.scr{font:600 clamp(13px,3.4vw,15px)/1.5 var(--cin);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+h2{font:800 clamp(25px,6vw,34px)/1.35 var(--sin);margin:2px 0 6px;color:var(--blue);text-wrap:balance}
+.foil{background:linear-gradient(100deg,#0b4a8b 0%,#2f8fcf 30%,#a9def7 45%,#2f8fcf 60%,#0b4a8b 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.rule{display:block;width:170px;height:16px;margin:10px auto 18px;color:var(--gold)}
+.sub{color:var(--ink2);margin:0 auto;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:linear-gradient(180deg,#1d6fbd,var(--brown));color:#fff;font:600 16px var(--sin);text-decoration:none;cursor:pointer;box-shadow:0 6px 16px rgba(5,35,75,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:hover{filter:brightness(1.08)}
+.btn.line{background:transparent;color:var(--brown);border:1.5px solid var(--gold);box-shadow:none}
+.btn:focus-visible,.nav a:focus-visible,summary:focus-visible,.share a:focus-visible,.share button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- book cover scene ---------- */
+.scene{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:inherit;background-color:var(--sage);perspective:2200px;transition:opacity .9s ease,visibility .9s}
+.scene.done{opacity:0;visibility:hidden}
+.invited{position:absolute;top:max(5vh,24px);left:0;right:0;text-align:center;font:600 clamp(24px,6.5vw,38px)/1.2 var(--cin);letter-spacing:.08em;color:#fff;text-shadow:0 2px 14px rgba(2,18,40,.35)}
+.invited span{display:block;font:600 clamp(15px,4vw,18px)/1.6 var(--sin);margin-top:6px;letter-spacing:.01em}
+.book{position:relative;width:min(74vw,330px);aspect-ratio:3/4.1;transform-style:preserve-3d;animation:float 4.5s ease-in-out infinite;transition:transform 1.4s cubic-bezier(.6,0,.2,1)}
+@keyframes float{50%{translate:0 -10px}}
+.book .pages{position:absolute;inset:6px 4px 6px 10px;border-radius:2px 10px 10px 2px;background:repeating-linear-gradient(90deg,#ffffff 0 2px,#d6e5f2 2px 3px);box-shadow:0 30px 60px rgba(2,18,40,.45)}
+.book .inner{position:absolute;inset:6px 6px 6px 10px;border-radius:2px 8px 8px 2px;background:linear-gradient(90deg,#dbe8f4,var(--paper) 12%);display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink)}
+.book .inner p{margin:0;font:600 14px/1.4 var(--cin);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.book .inner b{display:block;font:700 26px var(--cin);color:var(--blue);margin-top:6px}
+.book .inner .in-d{display:block;margin-top:10px;font:600 14px/1.5 var(--sin);color:var(--ink2)}
+.cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.65,0,.25,1)}
+.cover .front,.cover .back{position:absolute;inset:0;border-radius:4px 14px 14px 4px;backface-visibility:hidden}
+.cover .front{background:linear-gradient(90deg,#c9ddf0 0 7%,#ffffff 9%,#f6faff 60%,#e6f0f9);box-shadow:inset 0 0 0 1px rgba(11,74,139,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 22px 26px 34px;gap:6px}
+.cover .front::before{content:"";position:absolute;inset:14px 14px 14px 26px;border:2px solid var(--gold);border-radius:6px}
+.cover .front::after{content:"";position:absolute;inset:20px 20px 20px 32px;border:1px dashed rgba(47,143,207,.6);border-radius:4px}
+.cover .back{transform:rotateY(180deg);background:linear-gradient(270deg,#c9ddf0,#eef5fb)}
+.cover img{width:34%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:50%;box-shadow:0 4px 14px rgba(5,35,75,.25);position:relative;z-index:1}
+.cover h1{font:700 clamp(28px,8vw,38px)/1 var(--cin);color:var(--blue);margin:10px 0 0;position:relative;z-index:1}
+.cover .y{font:500 18px var(--cin);letter-spacing:.3em;color:var(--gold);position:relative;z-index:1}
+.cover small{font:500 13px/1.5 var(--ui);color:var(--ink2);position:relative;z-index:1;max-width:14em}
+.tap{position:absolute;bottom:max(6vh,26px);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;font:500 14px var(--ui)}
+.scene.opening .book{animation:none;transform:translateX(50%) scale(.92)}
+@media (max-width:700px){.scene.opening .book{transform:translateX(50%) scale(.7)}}
+.scene.opening .cover{transform:rotateY(-165deg)}
+.scene.opening .tap,.scene.opening .invited{opacity:0;transition:opacity .4s}
+.dust{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.dust i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#ffffff,rgba(255,255,255,0) 70%);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) translateX(30px);opacity:0}}
+
+/* ---------- invitation page ---------- */
+.hero .page{padding-top:56px}
+.hero .logo{width:92px;aspect-ratio:1;height:auto;object-fit:cover;margin:0 auto 10px;border-radius:50%;box-shadow:0 6px 18px rgba(5,35,75,.25)}
+.hero h1{font:700 clamp(40px,11vw,62px)/1.05 var(--cin);margin:6px 0 0;letter-spacing:.02em}
+.hero .yr{font:500 clamp(18px,5vw,22px) var(--cin);letter-spacing:.45em;color:var(--gold);margin:4px 0 0;padding-left:.45em}
+.hero .kind{font:800 clamp(19px,5vw,23px)/1.5 var(--sin);color:var(--ink);margin:12px 0 0}
+.arch{margin:22px auto 6px;width:min(100%,420px);aspect-ratio:4/3.4;border-radius:999px 999px 14px 14px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 6px var(--paper),0 0 0 7px rgba(47,143,207,.5),0 16px 30px rgba(2,18,40,.3)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.when div{background:rgba(255,255,255,.55);border:1px solid rgba(47,143,207,.45);border-radius:10px;padding:14px 10px}
+.when svg.i{margin:0 auto 4px;color:var(--gold);width:28px;height:28px}
+.when small{display:block;font:500 13.5px var(--ui);color:var(--ink2)}
+.when b{display:block;font:800 16.5px/1.5 var(--sin);color:var(--blue)}
+
+/* countdown */
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.count div{background:#ffffff;border:1.5px solid var(--gold);border-radius:10px;padding:14px 2px 8px;box-shadow:0 6px 14px rgba(11,74,139,.15)}
+.count b{display:block;font:700 clamp(30px,8vw,44px)/1 var(--cin);color:var(--blue);font-variant-numeric:tabular-nums}
+.count span{font:500 13.5px var(--ui);color:var(--ink2)}
+.count b.tick{animation:pop .35s ease}
+@keyframes pop{40%{transform:scale(1.12)}}
+.status{font:800 18px var(--sin);color:var(--brown);margin:14px 0 0;min-height:1em}
+
+/* what you'll find */
+.medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;margin-top:20px}
+.medals div{display:flex;flex-direction:column;align-items:center;gap:8px}
+.medals span{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffffff,#e2f0fb);border:2px solid var(--gold);color:var(--blue);box-shadow:0 0 0 4px rgba(255,255,255,.6),0 8px 16px rgba(11,74,139,.2)}
+.medals svg.i{width:32px;height:32px}
+.medals b{font:800 15px/1.4 var(--sin)}
+
+/* photos as tilted prints */
+.head{text-align:center;color:#fff;margin-bottom:22px}
+.head .scr{color:#bfe6fb;text-shadow:0 2px 10px rgba(2,18,40,.3)}
+.head h2{color:#fff;text-shadow:0 2px 12px rgba(2,18,40,.35)}
+.head p{margin:0;color:rgba(255,255,255,.9)}
+.prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.prints figure{margin:0;background:#ffffff;padding:10px 10px 6px;border-radius:3px;box-shadow:0 14px 30px rgba(2,18,40,.35);transition:transform .35s ease;rotate:var(--r)}
+.prints figure:hover{transform:scale(1.04);rotate:0deg;z-index:2}
+.prints img{aspect-ratio:4/3;object-fit:cover;width:100%;object-position:50% 30%}
+.prints figcaption{font:600 15px/1.5 var(--sin);color:var(--brown);text-align:center;padding-top:4px}
+.prints figcaption small{font:500 13px var(--ui);color:var(--ink2)}
+
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vid{position:relative;background:#ffffff;padding:8px;border-radius:12px;box-shadow:0 14px 30px rgba(2,18,40,.3)}
+.vid video,.vid .ph{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:7px;background:#0d3560}
+.vid .ph{position:relative;display:block;overflow:hidden}
+.vid .ph img{width:100%;height:100%;object-fit:cover}
+.vid .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--brown);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3);border:0;cursor:pointer}
+.vid p{margin:8px 2px 2px;font:600 13.5px/1.4 var(--ui);color:var(--ink2);text-align:center}
+
+/* share, faq, end */
+.share{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.share a,.share button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px;border-radius:12px;background:rgba(255,255,255,.6);border:1px solid rgba(47,143,207,.5);color:var(--ink);font:600 14.5px var(--sin);text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{background:#fff}
+.share svg.i{width:30px;height:30px;color:var(--brown)}
+.copied{font:500 14px var(--ui);color:var(--brown);min-height:1.4em;margin:10px 0 0}
+details{text-align:left;border-bottom:1px solid rgba(47,143,207,.45)}
+summary{list-style:none;cursor:pointer;padding:16px 34px 16px 0;position:relative;font:800 16.5px/1.5 var(--sin);color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:8px;font:400 28px var(--cin);color:var(--gold);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 16px;color:var(--ink2)}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:18px 0;font:500 15px var(--ui);color:var(--ink)}
+.contact a{text-decoration:none;white-space:nowrap}
+.contact a:hover{color:var(--blue)}
+.addr{font:400 13.5px var(--ui);color:var(--ink2);margin:0 0 18px}
+
+/* bottom nav */
+.nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:10;display:flex;gap:2px;padding:6px;border-radius:999px;background:rgba(255,255,255,.97);border:1px solid rgba(47,143,207,.6);box-shadow:0 10px 26px rgba(2,18,40,.35);width:max-content;max-width:calc(100% - 20px)}
+.nav a{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:6px 8px 4px;border-radius:999px;text-decoration:none;color:var(--brown);font:600 12.5px var(--ui)}
+.nav a:hover{background:rgba(47,143,207,.15)}
+.nav svg.i{width:21px;height:21px}
+
+/* entrance */
+.up{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.up.in{opacity:1;transform:none}
+@media (max-width:560px){.prints{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.prints figcaption{font-size:13.5px}.vids{gap:8px}.vid{padding:5px;border-radius:9px}.vid .play{width:42px;height:42px;margin:-21px 0 0 -21px}.vid p{font-size:12px}.nav a{min-width:56px;padding-inline:5px}}
+@media (max-width:380px){.medals{grid-template-columns:repeat(2,minmax(0,1fr))}.when{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important}.book,.cover,.up{transition:opacity .3s!important}.scene.opening .cover{transform:none}.up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="corner" viewBox="0 0 62 62"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 56V20C6 12 12 6 20 6h36"/><path d="M12 50V24c0-7 5-12 12-12h26"/><path d="M20 6c2 8-2 14-8 14M6 20c8-2 14 2 14 8"/><path d="M28 12c4-4 10-4 12 0s-2 8-6 6M12 28c-4 4-4 10 0 12s8-2 6-6"/><circle cx="20" cy="20" r="2.4" fill="currentColor"/></g></symbol>
+  <symbol id="orn" viewBox="0 0 170 16"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 8h62M108 8h62"/><path d="M85 2l6 6-6 6-6-6z"/><path d="M62 8c6-6 12-6 14 0-2 6-8 6-14 0zM108 8c-6-6-12-6-14 0 2 6 8 6 14 0z"/></g></symbol>
+</svg>
+
+<!-- book cover scene -->
+<div class="scene" id="scene">
+  <div class="dust" id="dust" aria-hidden="true"></div>
+  <p class="invited">You're invited<span>ඔබට සාදරයෙන් ආරාධනා කරමු</span></p>
+  <div class="book" id="book">
+    <div class="pages"></div>
+    <div class="inner"><div><img src="img/logo.webp" alt="" width="70" height="70" style="width:30%;aspect-ratio:1;margin:0 auto 10px;border-radius:50%"><p>You're invited</p><b>JBS EXPO</b><span class="in-d">2026 දෙසැම්බර් 23<br>– 2027 ජනවාරි 03</span></div></div>
+    <div class="cover">
+      <div class="front">
+        <svg class="cn tl" style="left:18px;top:8px;width:48px;height:48px"><use href="#corner"/></svg><svg class="cn tr" style="right:8px;top:8px;width:48px;height:48px"><use href="#corner"/></svg><svg class="cn bl" style="left:18px;bottom:8px;width:48px;height:48px"><use href="#corner"/></svg><svg class="cn br" style="right:8px;bottom:8px;width:48px;height:48px"><use href="#corner"/></svg>
+        <img src="img/logo.webp" alt="ජයතිස්ස පොත් හල" width="120" height="120">
+        <h1>JBS EXPO</h1>
+        <div class="y">2026</div>
+        <small>පොත් හා ලිපිද්‍රව්‍ය ප්‍රදර්ශනය</small>
+      </div>
+      <div class="back"></div>
+    </div>
+  </div>
+  <div class="tap">
+    <button class="btn" id="openBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 0 4 23.5zM20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>පොත විවෘත කරන්න</button>
+  </div>
+</div>
+
+<main>
+  <!-- invitation -->
+  <section class="hero" id="invite">
+    <div class="col">
+      <div class="page up">
+        <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg><svg class="cn bl"><use href="#corner"/></svg><svg class="cn br"><use href="#corner"/></svg>
+        <img class="logo" src="img/logo.webp" alt="ජයතිස්ස" width="92" height="92">
+        <p class="scr">You are cordially invited</p>
+        <h1 class="foil">JBS EXPO</h1>
+        <p class="yr">2026</p>
+        <p class="kind">නව පාසල් වාරය සඳහා<br>පොත් හා ලිපිද්‍රව්‍ය ප්‍රදර්ශනය</p>
+        <svg class="rule"><use href="#orn"/></svg>
+        <p class="sub">1984 සිට දඹුල්ලේ සිසුන්, දෙමාපියන් සහ පාසල් වෙනුවෙන් සේවය කරන නව ජයතිස්ස පොත් හල, ඔබටත් ඔබේ පවුලේ සැමටත් සාදරයෙන් ආරාධනා කරයි. නව පාසල් වාරයට අවශ්‍ය සියල්ල එකම තැනකින්.</p>
+        <div class="arch"><img src="img/p1_4.webp" alt="පසුගිය වසරේ JBS EXPO ප්‍රදර්ශනයට පැමිණි ජනතාව" width="1100" height="619"></div>
+        <div class="when">
+          <div><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><small>දිනය</small><b>2026 දෙසැම්බර් 23<br>සිට ජනවාරි 03 දක්වා</b></div>
+          <div><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><small>ස්ථානය</small><b>රංගිරි දඹුලු විද්‍යාලය,<br>දඹුල්ල</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- countdown -->
+  <section id="countdown">
+    <div class="col">
+      <div class="page up">
+        <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg><svg class="cn bl"><use href="#corner"/></svg><svg class="cn br"><use href="#corner"/></svg>
+        <p class="scr">Mark the days</p>
+        <h2>ප්‍රදර්ශනය ඇරඹීමට</h2>
+        <div class="count" aria-live="polite">
+          <div><b id="cd-d">00</b><span>දින</span></div>
+          <div><b id="cd-h">00</b><span>පැය</span></div>
+          <div><b id="cd-m">00</b><span>මිනිත්තු</span></div>
+          <div><b id="cd-s">00</b><span>තත්පර</span></div>
+        </div>
+        <p class="status" id="cd-status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- details -->
+  <section id="details">
+    <div class="col">
+      <div class="page up">
+        <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg><svg class="cn bl"><use href="#corner"/></svg><svg class="cn br"><use href="#corner"/></svg>
+        <p class="scr">Where &amp; when</p>
+        <h2>කවදාද, කොහේද</h2>
+        <svg class="rule"><use href="#orn"/></svg>
+        <p class="sub"><b>2026 දෙසැම්බර් 23 සිට 2027 ජනවාරි 03 දක්වා</b>, දින 12ක් පුරා<br>රංගිරි දඹුලු විද්‍යාලය, දඹුල්ල</p>
+        <p style="margin:18px 0 0"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rangiri%20Dambulu%20Vidyalaya%20Dambulla" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google Maps හි බලන්න</a></p>
+        <h2 style="font-size:22px;margin-top:34px">ඔබට මෙහි හමුවන දේ</h2>
+        <div class="medals">
+          <div><span><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg></span><b>පාසල් පොත්</b></div>
+          <div><span><svg class="i" viewBox="0 0 24 24"><path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/></svg></span><b>ලිපිද්‍රව්‍ය</b></div>
+          <div><span><svg class="i" viewBox="0 0 24 24"><path d="M7 8V6a5 5 0 0 1 10 0v2"/><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M9 13h6"/></svg></span><b>පාසල් බෑග්</b></div>
+          <div><span><svg class="i" viewBox="0 0 24 24"><path d="M3 21l18-18M7 21l-4-4M12 16l-2-2M16 12l-2-2M20 8l-2-2"/></svg></span><b>පාසල් උපකරණ</b></div>
+          <div><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><b>රජයේ වවුචර භාරගනී</b></div>
+          <div><span><svg class="i" viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><b>විශේෂ වට්ටම්</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- photos -->
+  <section id="photos">
+    <div class="wide">
+      <div class="head up"><p class="scr">Memories of 2025</p><h2>පසුගිය වසරේ මතකයන්</h2><p>දින 13 පුරා දඹුල්ල හා අවට පවුල් එකම තැනකට.</p></div>
+      <div class="prints" id="prints"></div>
+    </div>
+  </section>
+
+  <!-- videos -->
+  <section id="videos">
+    <div class="wide">
+      <div class="head up"><p class="scr">Their words</p><h2>පැමිණි ජනයාගේ අදහස්</h2><p>වීඩියෝවක් මත ක්ලික් කර නරඹන්න.</p></div>
+      <div class="vids" id="vids"></div>
+    </div>
+  </section>
+
+  <!-- share + faq + end -->
+  <section id="share">
+    <div class="col">
+      <div class="page up">
+        <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg><svg class="cn bl"><use href="#corner"/></svg><svg class="cn br"><use href="#corner"/></svg>
+        <p class="scr">Pass it along</p>
+        <h2>ඔබේ හිතවතුන්ටත් දන්වන්න</h2>
+        <div class="share">
+          <a id="shWa" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2z"/></svg>WhatsApp</a>
+          <a id="shFb" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>Facebook</a>
+          <button type="button" id="shCopy"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>සබැඳිය</button>
+        </div>
+        <p class="copied" id="copied" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="col">
+      <div class="page up">
+        <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg><svg class="cn bl"><use href="#corner"/></svg><svg class="cn br"><use href="#corner"/></svg>
+        <p class="scr">Good to know</p>
+        <h2>දැනගත යුතු දේ</h2>
+        <details><summary>ප්‍රදර්ශනය පැවැත්වෙන්නේ කවදාද?</summary><p>2026 දෙසැම්බර් 23 සිට 2027 ජනවාරි 03 දක්වා, දින 12ක් පුරා.</p></details>
+        <details><summary>ප්‍රදර්ශනය පැවැත්වෙන්නේ කොහේද?</summary><p>දඹුල්ල, රංගිරි දඹුලු විද්‍යාලයේදී. පසුගිය වසරේ ප්‍රදර්ශනය පැවති ස්ථානයේම.</p></details>
+        <details><summary>රජයේ පොත් වවුචරය භාවිත කළ හැකිද?</summary><p>ඔව්. රජයෙන් ලැබුණු පොත් වවුචරය රැගෙන එන්න. අපි එය භාරගෙන ඔබට අවශ්‍ය පොත් ලබාදෙන්නෙමු.</p></details>
+        <details><summary>වැඩි විස්තර දැනගන්නේ කෙසේද?</summary><p>077 143 8918 හෝ 077 844 0592 අමතන්න.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="col">
+      <div class="page up">
+        <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg><svg class="cn bl"><use href="#corner"/></svg><svg class="cn br"><use href="#corner"/></svg>
+        <img class="logo" src="img/logo.webp" alt="ජයතිස්ස" width="80" height="80" style="width:80px;aspect-ratio:1;height:auto;margin:0 auto 6px;border-radius:50%" loading="lazy">
+        <p class="scr">See you there</p>
+        <h2 class="foil" style="font-size:clamp(26px,7vw,36px)">ඔබ එනතුරු අපි බලා සිටිමු</h2>
+        <div class="contact">
+          <a href="tel:+94771438918">077 143 8918</a>
+          <a href="tel:+94778440592">077 844 0592</a>
+          <a href="mailto:jayathissabookshopd@gmail.com">jayathissabookshopd@gmail.com</a>
+          <a href="https://www.facebook.com/profile.php?id=100057225650296" target="_blank" rel="noopener">Facebook පිටුව</a>
+        </div>
+        <p class="addr">නව ජයතිස්ස පොත් හල · අනුරාධපුර පාර, දඹුල්ල 21100</p>
+        <button class="btn line" id="closeBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>පොත වසන්න</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" aria-label="කොටස්">
+  <a href="#details"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>ස්ථානය</a>
+  <a href="#countdown"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>කාලය</a>
+  <a href="#photos"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>ඡායාරූප</a>
+  <a href="#videos"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>වීඩියෝ</a>
+</nav>
+
+<script>
+{
+  const SHARE_URL = 'https://claude.ai/artifact/AX3WPWuMCTxwKSvbDNbuDB';
+  const START = Date.parse('2026-12-23T00:00:00+05:30');
+  const END = Date.parse('2027-01-04T00:00:00+05:30');
+  const $ = id => document.getElementById(id);
+
+  // photos: [file, caption]
+  const photos = [['p1_1','විශාල ජන සහභාගීත්වය'],['g9','දින 13 පුරා'],['p1_2','සතුටු සිනහ'],['g11','අලුත් වාරයට'],['g3','පවුල් පිටින්'],['g7','සියල්ල එක තැනක'],['k2','කුඩා මහලු සැම'],['g5','පවුලේ සැමට'],['g10','සතුටින් තෝරමු']];
+  const tilt = [-2.2, 1.6, -1, 2, -1.8, 1.2, -1.4, 2.2, -0.8];
+  $('prints').innerHTML = photos.map(([f, c], i) =>
+    `<figure class="up" style="--r:${tilt[i]}deg"><img src="img/${f}.webp" alt="${c}" width="1100" height="619" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+
+  // videos: [thumb, facebook reel id]. A file at videos/<thumb>.mp4 plays in the page.
+  const reels = [['fb1','879489214610732'],['fb2','1356817919549005'],['fb3','726346603461111'],['fb4','896344729480515'],['fb5','1370179027978933'],['fb6','1244874827467731'],['fb7','1190138586006167'],['ex1','1374106794171237'],['ex2','866191732452559'],['ex3','4128029694080652'],['ex4','895472583165204'],['ex5','1163351245962385']];
+  const playIc = '<svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none;margin-left:3px"><path d="M7 4l13 8-13 8z"/></svg>';
+  $('vids').innerHTML = reels.map(([f, id]) =>
+    `<div class="vid up"><div class="ph" data-f="${f}" data-id="${id}"><img src="img/${f}.webp" alt="JBS EXPO 2025 වීඩියෝව" width="420" height="747" loading="lazy"><button class="play" type="button" aria-label="වීඩියෝව නරඹන්න">${playIc}</button></div></div>`).join('');
+  const vids = $('vids');
+  vids.addEventListener('click', e => {
+    const ph = e.target.closest('.ph'); if (!ph) return;
+    const v = document.createElement('video');
+    v.src = `videos/${ph.dataset.f}.mp4`; v.poster = `img/${ph.dataset.f}.webp`;
+    v.controls = true; v.playsInline = true; v.preload = 'auto';
+    v.addEventListener('error', () => { // no local file yet: offer the reel on Facebook
+      const a = document.createElement('a');
+      a.className = 'ph'; a.href = 'https://www.facebook.com/reel/' + ph.dataset.id; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = `<img src="img/${ph.dataset.f}.webp" alt=""><span class="play">${playIc}</span>`;
+      v.replaceWith(a);
+    }, { once: true });
+    v.addEventListener('play', () => vids.querySelectorAll('video').forEach(o => o !== v && o.pause()));
+    ph.replaceWith(v);
+    v.play().catch(() => {});
+  });
+
+  // reveal on scroll, with a failsafe so nothing stays hidden
+  const ups = [...document.querySelectorAll('.up')];
+  const show = el => el.classList.add('in');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    ups.forEach(el => io.observe(el));
+  } else ups.forEach(show);
+  setTimeout(() => ups.forEach(show), 6000);
+
+  // floating gold dust on the cover
+  const dust = $('dust');
+  dust.innerHTML = Array.from({ length: 26 }, (_, i) => {
+    const s = 3 + (i * 7 % 6), l = (i * 37) % 100, d = 7 + (i * 13 % 9), dl = -(i * 1.7 % 9);
+    return `<i style="left:${l}%;width:${s}px;height:${s}px;animation-duration:${d}s;animation-delay:${dl}s"></i>`;
+  }).join('');
+
+  // book: open and close
+  const scene = $('scene');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const open = () => {
+    if (scene.classList.contains('opening')) return;
+    scene.classList.add('opening');
+    setTimeout(() => { scene.classList.add('done'); window.scrollTo(0, 0); }, reduce ? 200 : 1900);
+  };
+  $('openBtn').addEventListener('click', open);
+  $('book').addEventListener('click', open);
+  $('closeBtn').addEventListener('click', () => {
+    scene.classList.remove('done', 'opening');
+    window.scrollTo(0, 0);
+  });
+  if (location.hash && location.hash !== '#invite') scene.classList.add('opening', 'done');
+
+  // countdown
+  const pad = n => String(n).padStart(2, '0');
+  const set = (id, val) => { const b = $(id); if (b.textContent !== val) { b.textContent = val; b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick'); } };
+  const tick = () => {
+    const now = Date.now(); let left = Math.max(0, START - now);
+    const d = Math.floor(left / 864e5); left -= d * 864e5;
+    const h = Math.floor(left / 36e5); left -= h * 36e5;
+    const m = Math.floor(left / 6e4); left -= m * 6e4;
+    set('cd-d', pad(d)); set('cd-h', pad(h)); set('cd-m', pad(m)); set('cd-s', pad(Math.floor(left / 1e3)));
+    $('cd-status').textContent = now >= END ? 'JBS EXPO 2026 නිමා විය. ඔබගේ පැමිණීමට ස්තූතියි!' : now >= START ? 'ප්‍රදර්ශනය දැන් විවෘතයි. අදම පැමිණෙන්න!' : '';
+  };
+  tick(); setInterval(tick, 1000);
+
+  // share
+  const text = 'JBS EXPO 2026 – පොත් හා ලිපිද්‍රව්‍ය ප්‍රදර්ශනය. 2026 දෙසැම්බර් 23 සිට 2027 ජනවාරි 03 දක්වා, රංගිරි දඹුලු විද්‍යාලය, දඹුල්ල. ඔබට සාදරයෙන් ආරාධනා කරමු! ';
+  $('shWa').href = 'https://wa.me/?text=' + encodeURIComponent(text + SHARE_URL);
+  $('shFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(SHARE_URL);
+  $('shCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(SHARE_URL); $('copied').textContent = 'සබැඳිය පිටපත් විය.'; }
+    catch (e) { $('copied').textContent = 'සබැඳිය: ' + SHARE_URL; }
+  });
+}
+</script>
+</body>
+</html>

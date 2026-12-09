@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JBS EXPO 2026 · දඹුල්ල මහ නගර සභාව</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
+<style>
+:root{
+  --bg:#F5F5F7; --card:#FFFFFF; --ink:#1D1D1F; --ink2:#6E6E73;
+  --navy:#0B4A8B; --sky:#2FA0CF; --sky-soft:#E6F3FA;
+  --r:32px; --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px rgba(0,0,0,.06);
+  --head:'Gemunu Libre',system-ui,sans-serif; --body:'Yaldevi',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* 1920×1080 stage, scaled to fit */
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:96px 120px;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.slide.on{opacity:1;visibility:visible}
+.slide.dark{background:var(--navy);color:#fff}
+
+.eyebrow{font-family:var(--body);font-weight:600;font-size:28px;color:var(--sky);margin-bottom:14px}
+h1,h2,.big{font-family:var(--head);font-weight:800;line-height:1.08}
+h2{font-size:100px;color:var(--navy);margin-bottom:44px}
+p{font-size:30px;line-height:1.55;color:var(--ink2)}
+.dark p{color:rgba(255,255,255,.8)}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+.ph{border-radius:var(--r);overflow:hidden;position:relative;background:#ddd}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+/* hide the watermark strip at the bottom of the FB photos */
+.ph.crop img{height:130%;object-position:top}
+.grow{flex:1;min-height:0}
+.row{display:flex;gap:28px}
+
+/* cover */
+.cover{padding:0;flex-direction:row}
+.cover .l{width:50%;padding:110px 120px;display:flex;flex-direction:column}
+.cover .r{width:50%;padding:28px 28px 28px 0}
+.cover .r .ph{height:100%}
+.brand{display:flex;align-items:center;gap:22px;font-size:24px;line-height:1.35;color:var(--ink2)}
+.brand img{width:96px;height:96px;border-radius:50%;box-shadow:var(--shadow)}
+.cover h1{font-size:190px;color:var(--navy);margin:20px 0 26px}
+.cover h1 span{color:var(--sky)}
+.cover .sub{font-size:40px;line-height:1.45;color:var(--ink);font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:14px;background:var(--sky-soft);color:var(--navy);
+  border-radius:999px;padding:16px 30px;font-size:28px;font-weight:600}
+.dark .chip{background:rgba(255,255,255,.12);color:#fff}
+
+/* stat cards */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.stat{padding:40px 44px}
+.stat .big{font-size:76px;color:var(--navy);margin-bottom:10px}
+.stat p{font-size:27px}
+.stat.fill{background:var(--navy)}
+.stat.fill .big{color:#fff}.stat.fill p{color:rgba(255,255,255,.85)}
+
+/* list items */
+.list{display:flex;flex-direction:column;gap:24px}
+.item{display:flex;gap:30px;align-items:center;padding:34px 40px}
+.item .n{font-family:var(--head);font-weight:800;font-size:100px;color:var(--navy);min-width:110px}
+.ico{flex:none;width:76px;height:76px;border-radius:22px;background:var(--sky-soft);display:grid;place-items:center}
+.ico svg{width:40px;height:40px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.item h3,.feat h3{font-family:var(--body);font-weight:700;font-size:34px;color:var(--ink);margin-bottom:6px}
+.item p{font-size:27px;line-height:1.5}
+
+/* full-bleed photo */
+.bleed{padding:0;justify-content:flex-end}
+.bleed .bg{position:absolute;inset:0}
+.bleed .bg img{width:100%;height:118%;object-fit:cover;object-position:top}
+.bleed .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,58,110,0) 30%,rgba(8,58,110,.92) 100%)}
+.bleed .txt{position:relative;padding:0 120px 110px;color:#fff}
+.bleed .eyebrow{color:#9ED8F0}
+.bleed .big{font-size:140px;max-width:1500px;margin-bottom:22px}
+.bleed p{color:rgba(255,255,255,.88);font-size:36px}
+
+/* galleries */
+.gal{display:grid;gap:20px}
+.gal .ph{border-radius:24px}
+.g1{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr}
+.g1 .ph:first-child{grid-column:span 2;grid-row:span 2}
+.g2{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+.g3{grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr}
+.g3 .ph:first-child{grid-row:span 2}
+
+/* videos */
+.vids{display:grid;gap:24px;align-items:start}
+.vid{display:block}
+.vid .ph{aspect-ratio:9/16;border-radius:28px;box-shadow:var(--shadow);transition:transform .25s}
+.vid:hover .ph{transform:translateY(-6px)}
+.play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;
+  background:rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center}
+.play svg{width:30px;height:30px;fill:var(--navy);margin-left:6px}
+.hint{font-size:24px;color:var(--ink2);margin-bottom:12px}
+
+/* QR codes: print version only (open with ?print) */
+.qr{display:none}
+.printqr .qr{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:16px}
+.printqr .qr img{width:150px;height:150px;display:block;border-radius:10px;box-shadow:var(--shadow)}
+.qr em{font-style:normal;font-size:19px;font-weight:600;color:var(--navy)}
+.printqr .hint{display:none}
+.printqr .vid .ph{box-shadow:none}
+
+/* feature grid */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.feat{padding:40px 42px}
+.feat .ico{margin-bottom:26px}
+.feat p{font-size:26px;line-height:1.5}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:auto;margin-bottom:20px}
+.tl .step{border-top:6px solid var(--sky);padding-top:26px}
+.tl .step.done{border-color:#34C759}
+.tl .step.done .when{color:#1E9E46}
+.tl .step.now{border-color:var(--navy)}
+.tl .when{font-size:24px;font-weight:600;color:var(--sky);margin-bottom:6px}
+.tl h3{font-family:var(--body);font-weight:700;font-size:32px;margin-bottom:6px}
+.tl p{font-size:25px}
+
+/* requests */
+.ok{display:inline-flex;align-items:center;gap:12px;background:#E8F8EE;color:#1E7F3C;border-radius:999px;
+  padding:14px 28px;font-size:26px;font-weight:600;align-self:flex-start;margin:-14px 0 34px}
+.req{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.req .card{padding:48px 44px;display:flex;flex-direction:column}
+.req .num{width:72px;height:72px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--head);
+  font-weight:800;font-size:40px;display:grid;place-items:center;margin-bottom:30px}
+.req h3{font-family:var(--body);font-weight:700;font-size:38px;line-height:1.3;margin-bottom:14px}
+.req p{font-size:27px}
+
+/* split slide (text + photo) */
+.split{padding:0;flex-direction:row}
+.split .l{flex:1;padding:96px 90px 96px 120px;display:flex;flex-direction:column;justify-content:center}
+.split .r{width:640px;padding:28px 28px 28px 0}
+.split .r .ph{height:100%}
+.pills{display:flex;gap:16px;flex-wrap:wrap;margin:36px 0}
+
+/* contact */
+.contact{border-left:4px solid var(--sky);padding-left:28px;margin-top:50px;display:flex;flex-direction:column;gap:10px}
+.contact b{font-size:28px;color:#fff;font-weight:600}
+.contact span{font-size:26px;color:rgba(255,255,255,.8)}
+
+/* controls */
+#bar{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+  background:rgba(30,30,32,.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:999px;
+  padding:8px 10px;color:#fff;font:500 14px var(--body);opacity:0;transition:opacity .3s;z-index:5}
+body:hover #bar{opacity:1}
+#bar button{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:16px;cursor:pointer}
+#count{min-width:60px;text-align:center}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;background:#fff;height:auto}
+  #deck{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{position:relative;opacity:1;visibility:visible;width:1920px;height:1080px;break-after:page}
+  #bar{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- 1 · Cover -->
+<section class="slide cover">
+  <div class="l">
+    <div class="brand"><img src="images/logo.webp" alt="ජයතිස්ස"><div>නව ජයතිස්ස පොත් හල<br>1984 සිට දඹුල්ලේ</div></div>
+    <div style="margin-top:auto">
+      <div class="eyebrow">දඹුල්ල මහ නගර සභාව වෙත</div>
+      <h1>JBS <span>EXPO</span> 2026</h1>
+      <div class="sub">නව පාසල් වාරය සඳහා<br>පොත් හා ලිපිද්‍රව්‍ය ප්‍රදර්ශනය</div>
+    </div>
+    <div style="margin-top:56px"><span class="chip">📅 2026 දෙසැම්බර් 23 – 2027 ජනවාරි 03</span></div>
+  </div>
+  <div class="r"><div class="ph crop"><img src="images/p1_1.jpg" alt=""></div></div>
+</section>
+
+<!-- 2 · About -->
+<section class="slide">
+  <div class="eyebrow">අප පිළිබඳව</div>
+  <h2>1984 සිට දඹුල්ලේ ඔබේම පොත් හල</h2>
+  <div class="row grow">
+    <div class="list" style="flex:1.15">
+      <div class="card item"><div class="n">42</div><div><h3>වසර 42ක විශ්වාසය</h3><p>වසර 42ක් පුරා දඹුල්ල හා අවට ගම්මානවල සිසුන්, දෙමාපියන් සහ පාසල් වෙනුවෙන් සේවය කරමින් සිටිමු.</p></div></div>
+      <div class="card item"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><div><h3>රජයේ වවුචර සඳහා පොත් ලබාදෙන එකම පොත් හල</h3><p>රජය මගින් ලබාදෙන වවුචර භාරගෙන සිසුන්ට පොත් ලබාදෙන ප්‍රදේශයේ එකම ආයතනය අපයි.</p></div></div>
+      <div class="card item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><div><h3>JBS EXPO සංවිධායකයෝ</h3><p>වාර්ෂිකව දඹුල්ලේ පවත්වනු ලබන පාසල් පොත් හා ලිපිද්‍රව්‍ය ප්‍රදර්ශනය.</p></div></div>
+    </div>
+    <div class="ph crop" style="flex:.85"><img src="images/p1_5.jpg" alt="" style="object-position:30% top"></div>
+  </div>
+</section>
+
+<!-- 3 · Voucher -->
+<section class="slide dark" style="justify-content:center">
+  <div class="eyebrow" style="color:#9ED8F0">අපගේ විශේෂත්වය</div>
+  <div class="big" style="font-size:150px;max-width:1500px;margin-bottom:40px">රජයේ වවුචර මගින් පොත් ලබාගත හැකි එකම ස්ථානය</div>
+  <p style="font-size:38px;max-width:1400px">රජය මගින් සිසුන්ට ලබාදෙන පොත් වවුචර භාරගෙන පොත් ලබාදෙනු ලබන්නේ මෙම ප්‍රදේශයේ අප පමණි. එබැවින් වවුචර ලබන සෑම පවුලකටම JBS EXPO ප්‍රදර්ශනය මහත් පිටිවහලක් වේ.</p>
+</section>
+
+<!-- 4 · 2025 at a glance -->
+<section class="slide">
+  <div class="eyebrow">පසුගිය වසරේ ප්‍රදර්ශනය</div>
+  <h2>JBS EXPO 2025 — සාරාංශය</h2>
+  <div class="stats">
+    <div class="card stat fill"><div class="big">දින 13</div><p>දෙසැම්බර් 23 සිට ජනවාරි 04 දක්වා</p></div>
+    <div class="card stat"><div class="big">එකම ස්ථානයක</div><p>රංගිරි දඹුලු විද්‍යාලයේදී</p></div>
+    <div class="card stat"><div class="big">විශාල ජන සහභාගීත්වය</div><p>දඹුල්ල හා අවට ප්‍රදේශවල පවුල්, සිසුන් සහ ගුරුවරුන්</p></div>
+  </div>
+  <div class="stats grow" style="margin-top:28px">
+    <div class="ph crop"><img src="images/p1_4.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/p1_3.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/p2_5.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- 5 · Full bleed -->
+<section class="slide bleed">
+  <div class="bg"><img src="images/p1_2.jpg" alt=""></div><div class="shade"></div>
+  <div class="txt">
+    <div class="eyebrow">පසුගිය වසරේ JBS EXPO</div>
+    <div class="big">දඹුල්ල පුරා පවුල් එකම ස්ථානයකට</div>
+    <p>දෙමාපියන්, සිසුන් සහ ගුරුවරුන් — මුළු වසරටම අවශ්‍ය සියල්ල එකම තැනකින්.</p>
+  </div>
+</section>
+
+<!-- 6 · Gallery 1 -->
+<section class="slide">
+  <div class="eyebrow">JBS EXPO 2025</div>
+  <h2>පසුගිය වසරේ ප්‍රදර්ශනයේ ඡායාරූප</h2>
+  <div class="gal g1 grow">
+    <div class="ph crop"><img src="images/g3.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/g4.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/g5.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/g6.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/g7.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- 7 · Gallery 2 -->
+<section class="slide">
+  <div class="eyebrow">JBS EXPO 2025</div>
+  <h2>සෑම දිනකම විශාල ජන සහභාගීත්වයක්</h2>
+  <div class="gal g2 grow">
+    <div class="ph crop"><img src="images/g8.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/g10.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/g11.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/h1.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/h2.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/h3.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- 8 · Full bleed 2 -->
+<section class="slide bleed">
+  <div class="bg"><img src="images/g9.jpg" alt=""></div><div class="shade"></div>
+  <div class="txt">
+    <div class="eyebrow">දින 13 පුරාම</div>
+    <div class="big">සිසුන්ගේ සතුට අපගේ ලොකුම ජයග්‍රහණයයි</div>
+    <p>නව පොත්, නව බෑග් සහ නව බලාපොරොත්තු සමඟ ඔවුන් නිවෙස් බලා ගියහ.</p>
+  </div>
+</section>
+
+<!-- 9 · Gallery 3 -->
+<section class="slide">
+  <div class="eyebrow">JBS EXPO 2025</div>
+  <h2>සියලු අවශ්‍යතා එකම තැනකින්</h2>
+  <div class="gal g3 grow">
+    <div class="ph crop"><img src="images/g2.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/h4.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/h5.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/h6.jpg" alt=""></div>
+    <div class="ph crop"><img src="images/h7.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- 10 · Customer voices -->
+<section class="slide">
+  <div class="row" style="align-items:flex-end;justify-content:space-between;margin-bottom:40px">
+    <div><div class="eyebrow">වීඩියෝ</div><h2 style="margin:0">පැමිණි ජනයාගේ අදහස්</h2></div>
+    <p class="hint">▶ වීඩියෝව නැරඹීමට එය මත ක්ලික් කරන්න</p>
+  </div>
+  <div class="vids" style="grid-template-columns:repeat(7,1fr)">
+    <a class="vid" href="https://www.facebook.com/reel/879489214610732" target="_blank"><div class="ph"><img src="images/fb1.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><span class="qr"><img src="images/qr/879489214610732.png" alt=""><em>ස්කෑන් කර නරඹන්න</em></span></a>
+    <a class="vid" href="https://www.facebook.com/reel/1356817919549005" target="_blank"><div class="ph"><img src="images/fb2.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><span class="qr"><img src="images/qr/1356817919549005.png" alt=""><em>ස්කෑන් කර නරඹන්න</em></span></a>
+    <a class="vid" href="https://www.facebook.com/reel/726346603461111" target="_blank"><div class="ph"><img src="images/fb3.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><span class="qr"><img src="images/qr/726346603461111.png" alt=""><em>ස්කෑන් කර නරඹන්න</em></span></a>
+    <a class="vid" href="https://www.facebook.com/reel/896344729480515" target="_blank"><div class="ph"><img src="images/fb4.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><span class="qr"><img src="images/qr/896344729480515.png" alt=""><em>ස්කෑන් කර නරඹන්න</em></span></a>
+    <a class="vid" href="https://www.facebook.com/reel/1370179027978933" target="_blank"><div class="ph"><img src="images/fb5.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><span class="qr"><img src="images/qr/1370179027978933.png" alt=""><em>ස්කෑන් කර නරඹන්න</em></span></a>
+    <a class="vid" href="https://www.facebook.com/reel/1244874827467731" target="_blank"><div class="ph"><img src="images/fb6.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><span class="qr"><img src="images/qr/1244874827467731.png" alt=""><em>ස්කෑන් කර නරඹන්න</em></span></a>
+    <a class="vid" href="https://www.facebook.com/reel/1190138586006167" target="_blank"><div class="ph"><img src="images/fb7.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><span class="qr"><img src="images/qr/1190138586006167.png" alt=""><em>ස්කෑන් කර නරඹන්න</em></span></a>
+  </div>
+</section>
+
+<!-- 11 · Expo videos -->
+<section class="slide">
+  <div class="row" style="align-items:flex-end;justify-content:space-between;margin-bottom:40px">
+    <div><div class="eyebrow">වීඩියෝ</div><h2 style="margin:0">ගිය වසරේ ප්‍රදර්ශන තොරතුරු</h2></div>
+    <p class="hint">▶ වීඩියෝව නැරඹීමට එය මත ක්ලික් කරන්න</p>
+  </div>
+  <div class="vids" style="grid-template-columns:repeat(5,1fr);padding:0 150px;gap:40px">
+    <a class="vid" href="https://www.facebook.com/reel/1374106794171237" target="_blank"><div class="ph"><img src="images/ex1.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><span class="qr"><img src="images/qr/1374106794171237.png" alt=""><em>ස්කෑන් කර නරඹන්න</em></span></a>
+    <a class="vid" href="https://www.facebook.com/reel/866191732452559" target="_blank"><div class="ph"><img src="images/ex2.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><span class="qr"><img src="images/qr/866191732452559.png" alt=""><em>ස්කෑන් කර නරඹන්න</em></span></a>
+    <a class="vid" href="https://www.facebook.com/reel/4128029694080652" target="_blank"><div class="ph"><img src="images/ex3.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><span class="qr"><img src="images/qr/4128029694080652.png" alt=""><em>ස්කෑන් කර නරඹන්න</em></span></a>
+    <a class="vid" href="https://www.facebook.com/reel/895472583165204" target="_blank"><div class="ph"><img src="images/ex4.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><span class="qr"><img src="images/qr/895472583165204.png" alt=""><em>ස්කෑන් කර නරඹන්න</em></span></a>
+    <a class="vid" href="https://www.facebook.com/reel/1163351245962385" target="_blank"><div class="ph"><img src="images/ex5.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><span class="qr"><img src="images/qr/1163351245962385.png" alt=""><em>ස්කෑන් කර නරඹන්න</em></span></a>
+  </div>
+</section>
+
+<!-- 12 · Benefits -->
+<section class="slide">
+  <div class="eyebrow">දඹුල්ලට ලැබෙන ප්‍රතිලාභ</div>
+  <h2>සමස්ත දඹුල්ලටම ප්‍රයෝජනවත් වැඩසටහනක්</h2>
+  <div class="feats grow">
+    <div class="card feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v11H3z"/><path d="M9 20v-6h6v6"/></svg></div><h3>සියලු දේ එකම තැනකින්</h3><p>වසරටම අවශ්‍ය පොත් හා ලිපිද්‍රව්‍ය එකම තැනකින්. දුර නගරවලට යාමේ අවශ්‍යතාවක් නැත.</p></div>
+    <div class="card feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><h3>පවුලේ වියදමට සහනයක්</h3><p>ගුණාත්මක භාණ්ඩ සාධාරණ මිලට, විශේෂ වට්ටම් සහිතව.</p></div>
+    <div class="card feat"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><h3>වවුචර මගින් පොත් ලබාගැනීමේ පහසුව</h3><p>රජයේ වවුචරය රැගෙන පැමිණ එම ස්ථානයේදීම පොත් ලබාගත හැක.</p></div>
+    <div class="card feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-5h6v5M2 21h20"/></svg></div><h3>නගරයේ ව්‍යාපාරවලට ප්‍රතිලාභ</h3><p>පැමිණෙන ජනතාව නිසා නගරයේ වෙළඳසැල්, ආහාරසැල් සහ ත්‍රිරෝද රථ රියදුරන්ටද ආදායමක්.</p></div>
+    <div class="card feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div><h3>සිසුන්ගේ අධ්‍යාපනයට සහාය</h3><p>නව පාසල් වාරය සූදානමින් ආරම්භ කිරීමට සිසුන්ට සහායක්.</p></div>
+    <div class="card feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><h3>දඹුල්ලට කීර්තියක්</h3><p>අවට ප්‍රදේශවල ජනතාවද දඹුල්ලට ආකර්ෂණය කරන, සැමගේ අපේක්ෂාවට ලක්වූ වාර්ෂික ප්‍රදර්ශනයක්.</p></div>
+  </div>
+</section>
+
+<!-- 13 · Small businesses -->
+<section class="slide split">
+  <div class="l">
+    <div class="eyebrow">කුඩා ව්‍යාපාරිකයන් සඳහා</div>
+    <h2 style="margin-bottom:30px">දඹුල්ලේ කුඩා ව්‍යාපාරවලට අවස්ථාවක්</h2>
+    <p style="font-size:32px;margin-bottom:40px">ප්‍රදර්ශනය තුළ වෙළඳ කුටි (ස්ටෝල්) දඹුල්ලේ කුඩා ව්‍යාපාරිකයන්ට ලබාදෙනු ලැබේ. ඒ හරහා ඔවුන්ට තම නිෂ්පාදන අලෙවි කිරීමට, නව පාරිභෝගිකයන් සොයා ගැනීමට සහ ව්‍යාපාර දියුණු කරගැනීමට අවස්ථාව උදාවේ.</p>
+    <div class="list">
+      <div class="card item" style="padding:26px 34px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8"/></svg></div><div><h3 style="font-size:30px;margin:0">ප්‍රදර්ශනය තුළ වෙළඳ කුටියක්</h3></div></div>
+      <div class="card item" style="padding:26px 34px"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.5-4.5 4-4.5s3 1.5 3 4.5"/></svg></div><div><h3 style="font-size:30px;margin:0">දින 12 පුරා පැමිණෙන ජනතාවට ළඟා වීමේ අවස්ථාව</h3></div></div>
+      <div class="card item" style="padding:26px 34px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div><div><h3 style="font-size:30px;margin:0">ව්‍යාපාරය දියුණු කරගැනීමට මඟක්</h3></div></div>
+    </div>
+  </div>
+  <div class="r"><div class="ph crop"><img src="images/h6.jpg" alt="" style="object-position:60% top"></div></div>
+</section>
+
+<!-- 14 · 2026 plan -->
+<section class="slide">
+  <div class="eyebrow">JBS EXPO 2026</div>
+  <h2>මෙවර ප්‍රදර්ශනය</h2>
+  <div class="stats">
+    <div class="card stat fill"><div class="big">දින 12</div><p>2026 දෙසැම්බර් 23 සිට 2027 ජනවාරි 03 දක්වා</p></div>
+    <div class="card stat"><div class="big" style="font-size:62px">රංගිරි දඹුලු විද්‍යාලය</div><p>පසුගිය වසරේ මෙන්ම, සැමට පහසුවෙන් පැමිණිය හැකි ස්ථානයක</p></div>
+    <div class="card stat"><div class="big" style="font-size:62px">සියලු දේ එකම තැනකින්</div><p>පොත්, ලිපිද්‍රව්‍ය, පාසල් බෑග්, පාසල් උපකරණ</p></div>
+  </div>
+  <div class="tl">
+    <div class="step done"><div class="when">✓ දැනටමත් ලැබී ඇත</div><h3>ප්‍රදර්ශනය සඳහා අනුමැතිය</h3><p>ප්‍රදර්ශනය පැවැත්වීමට අවසරය දැනටමත් ලබාගෙන ඇත.</p></div>
+    <div class="step"><div class="when">දැනට</div><h3>කොඩි, බැනර්, කට්අවුට්</h3><p>නගරයේ ප්‍රදර්ශනය කිරීමට මහ නගර සභාවේ අවසරය.</p></div>
+    <div class="step now"><div class="when">දෙසැ. 23 – ජන. 03</div><h3>JBS EXPO 2026</h3><p>දින 12ක් පුරා සැමට විවෘතයි.</p></div>
+    <div class="step"><div class="when">ජනවාරි මුල</div><h3>සියල්ල ඉවත් කිරීම</h3><p>කොඩි, බැනර් සහ කට්අවුට් අප විසින්ම ඉවත් කරනු ලැබේ.</p></div>
+  </div>
+</section>
+
+<!-- 15 · The permission ask -->
+<section class="slide split dark">
+  <div class="l">
+    <div class="eyebrow" style="color:#9ED8F0">අපගේ ප්‍රධාන ඉල්ලීම</div>
+    <div class="big" style="font-size:118px;margin-bottom:34px">කොඩි, බැනර් සහ කට්අවුට් ප්‍රදර්ශනයට අවසරය</div>
+    <p style="font-size:33px">ප්‍රදර්ශනය පැවැත්වීමට අනුමැතිය දැනටමත් ලැබී ඇත. දඹුල්ල නගරයේ ප්‍රධාන මාර්ග දෙපස JBS EXPO කොඩි, බැනර් සහ කට්අවුට් ප්‍රදර්ශනය කිරීම සඳහා මහ නගර සභාවේ අවසරය අපි කාරුණිකව ඉල්ලා සිටිමු.</p>
+    <div class="pills"><span class="chip">🚩 කොඩි</span><span class="chip">🪧 බැනර්</span><span class="chip">🧍 කට්අවුට්</span></div>
+    <p style="font-size:28px;color:#9ED8F0">ප්‍රදර්ශනය අවසන් වූ වහාම සියල්ල අප විසින්ම ඉවත් කරනු ලැබේ.</p>
+  </div>
+  <div class="r"><div class="ph"><img src="images/ex3.jpg" alt="" style="object-position:center 30%"></div></div>
+</section>
+
+<!-- 16 · Requests -->
+<section class="slide">
+  <div class="eyebrow">දඹුල්ල මහ නගර සභාවෙන් ඉල්ලා සිටින සහයෝගය</div>
+  <h2>අපට අවශ්‍ය සහයෝගය</h2>
+  <span class="ok">✓ ප්‍රදර්ශනය පැවැත්වීම සඳහා අනුමැතිය දැනටමත් ලැබී ඇත</span>
+  <div class="req grow" style="max-height:560px">
+    <div class="card"><div class="num">1</div><h3>කොඩි හා බැනර් ප්‍රදර්ශනය කිරීමට අවසරය</h3><p>නගරයේ ප්‍රධාන මාර්ග දෙපස JBS EXPO කොඩි හා බැනර් ප්‍රදර්ශනය කිරීම සඳහා.</p></div>
+    <div class="card"><div class="num">2</div><h3>කට්අවුට් ස්ථාපනය කිරීමට අවසරය</h3><p>නගරයේ සුදුසු ස්ථානවල JBS EXPO කට්අවුට් ස්ථාපනය කිරීම සඳහා.</p></div>
+    <div class="card" style="background:var(--navy)"><div class="num" style="background:#fff;color:var(--navy)">3</div><h3 style="color:#fff">මහ නගර සභාවේ සහයෝගය</h3><p style="color:rgba(255,255,255,.85)">වාහන නැවැත්වීම, නගරයේ පිරිසිදුකම සහ මහජනතාව දැනුවත් කිරීම සඳහා ඔබගේ සහයෝගය. ප්‍රජා යහපත සඳහා වන මෙම වැඩසටහනට අදාළ ගාස්තු සම්බන්ධයෙන්ද ඔබගේ කාරුණික සැලකිල්ල අපි අගය කරමු.</p></div>
+  </div>
+</section>
+
+<!-- 17 · Our commitment -->
+<section class="slide">
+  <div class="eyebrow">අපගේ වගකීම</div>
+  <h2>නගරය පිළිබඳ අපගේ වගකීම</h2>
+  <div class="row grow">
+    <div class="feats" style="flex:1.35;grid-template-columns:1fr">
+      <div class="card feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></div><h3>නියමිත දිනට ඉවත් කිරීම</h3><p>ප්‍රදර්ශනය අවසන් වූ වහාම කොඩි, බැනර් සහ කට්අවුට් සියල්ල අප විසින්ම ඉවත් කරනු ලැබේ.</p></div>
+      <div class="card feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><h3>නීතිරීති පිළිපැදීම</h3><p>මහ නගර සභාවේ නීතිරීති හා උපදෙස් අනුව කටයුතු කරනු ලැබේ.</p></div>
+    </div>
+    <div class="ph crop" style="flex:.75"><img src="images/p2_2.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- 18 · Thank you -->
+<section class="slide cover dark">
+  <div class="l" style="justify-content:center">
+    <img src="images/logo.webp" alt="ජයතිස්ස" style="width:120px;height:120px;border-radius:50%;margin-bottom:44px">
+    <div class="big" style="font-size:116px;margin-bottom:28px">ඔබගේ සහයෝගයට ස්තූතියි!</div>
+    <p style="font-size:32px">ඔබගේ සහයෝගය ඇතිව, මෙවර JBS EXPO ප්‍රදර්ශනය දඹුල්ලේ සිසුන් වෙනුවෙන් තවත් සාර්ථක කරමු.</p>
+    <div class="contact">
+      <b>කළමනාකාර අධ්‍යක්ෂ, නව ජයතිස්ස පොත් හල</b>
+      <span>077 143 8918 · 077 844 0592</span>
+      <span>jayathissabookshopd@gmail.com</span>
+      <span>අනුරාධපුර පාර, දඹුල්ල 21100</span>
+    </div>
+  </div>
+  <div class="r"><div class="ph crop"><img src="images/p1_3.jpg" alt=""></div></div>
+</section>
+
+</div>
+
+<div id="bar"><button id="prev" aria-label="පෙර">‹</button><span id="count"></span><button id="next" aria-label="ඊළඟ">›</button><button id="fs" aria-label="සම්පූර්ණ තිරය">⛶</button></div>
+
+<script>
+const deck=document.getElementById('deck'),slides=[...document.querySelectorAll('.slide')];
+let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){deck.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1920,innerHeight/1080)})`}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('count').textContent=`${i+1} / ${slides.length}`;history.replaceState(null,'','#'+(i+1))}
+if(/print/.test(location.search))document.body.classList.add('printqr');
+addEventListener('resize',fit);fit();show(i);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+  if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+  if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
+  if(e.key==='f')document.documentElement.requestFullscreen?.();
+});
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+</script>
+</body>
+</html>
